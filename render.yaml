@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: documind-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.render
+    dockerContext: .
+    healthCheckPath: /healthz
+    envVars:
+      - key: DOCUMIND_JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: SIGNUP_CODE
+        sync: false
